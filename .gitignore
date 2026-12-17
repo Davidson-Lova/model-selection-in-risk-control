@@ -10,6 +10,7 @@
 experiments/results/
 experiments/.ipynb_checkpoints/
 
+green-board/
 
 *.aux
 *.fdb_latexmk
