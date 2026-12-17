@@ -1,0 +1,88 @@
+\RequirePackage{amsmath, amssymb, mathtools}
+\usepackage[dvipsnames]{xcolor}
+
+\newcommand{\spec}[1]{{\color{RawSienna} \par \noindent | #1.}}
+\newcommand{\specOk}[1]{{\color{OliveGreen} \par \noindent | #1.}}
+\newenvironment{specs}[1]{
+    \par \noindent {\bf #1.}
+}{
+    \par
+    \vspace{10pt}
+    \par
+}
+
+
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    total={170mm,257mm},
+    left=20mm,
+    top=20mm,
+}
+
+
+
+\newcommand{\head}[2]{%
+    \newpage
+    \noindent {{\bf Author:} #1}
+    \par \noindent {{\bf Date:} #2}
+    \vspace{10pt}
+}
+
+\newcommand{\step}[1]{{\par \noindent | #1}}
+\newcommand{\stepp}[1]{{\par \noindent || #1}}
+
+
+
+\newcommand{\up}{\mathrm{up}}
+\newcommand{\mB}{\mathrm{B}}
+\newcommand{\mL}{\mathrm{L}}
+\newcommand{\mq}{\mathrm{q}}
+\newcommand{\sorry}{{\color{red} \bf Sorry.}}
+
+\newcommand{\paren}[1]{\left(#1\right)}
+\newcommand{\bracc}[1]{\left\{#1\right\}}
+\newcommand{\croch}[1]{\left[#1\right]}
+
+\newcommand{\mean}[1]{\mathbb{E}\croch{#1}}
+% \newcommand{\cmean}[2]{\mathbb{E}\croch{#1 \left\vert #2 \right.}}
+\newcommand{\prob}[1]{\mathbb{P}\croch{#1}}
+
+
+
+\newcommand{\innermid}{\nonscript\;\delimsize\vert\nonscript\;}
+\newcommand{\activatebar}{%
+    \begingroup\lccode`\~=`\|
+    \lowercase{\endgroup\let~}\innermid
+    \mathcode`|=\string"8000
+}
+
+\newcommand{\cmean}{\mathbb{E}\cmeanarg}
+\DeclarePairedDelimiterX{\cmeanarg}[1]{[}{]}{%
+\ifnum\currentgrouptype=16 \else\begingroup\fi
+\activatebar#1
+\ifnum\currentgrouptype=16 \else\endgroup\fi
+}
+
+\RequirePackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{property}{Property}
+\newtheorem{notation}{Notation}
+\newtheorem{assumption}{Assumption}
+\newtheorem{corollary}{Corollary}
+
+\renewenvironment{proof}[1][Proof]{%
+    \par\noindent\textit{#1.}
+}{%
+    \hfill\ensuremath{\square}\par
+}
+
+
+\newenvironment{idea}{
+    \vspace{5pt}
+    \par\noindent{\bf Idea.}
+}{
+    \par\vspace{10pt}
+}
+

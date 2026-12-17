@@ -1,0 +1,283 @@
+\documentclass[12pt]{article}
+\usepackage{style}
+
+\begin{document}
+
+\begin{specs}{Meta-specs}
+    \specOk{Create a spec command, green for adressed, and red for not adressed}
+    \specOk{Create a spec environment that is visually separate from previous specs}
+    \specOk{A spec-set for the format of the content and a separate spec set for the content}
+\end{specs}
+
+
+\begin{specs}{Formalism | Format}
+    \spec{Create a command that puts a bar before each sentence%
+        in the ideas so there is a better visual separation between the steps in the logic}
+\end{specs}
+
+\begin{specs}{Formalism | Content}
+    \spec{Fill in the sorry-s with proofs}
+\end{specs}
+
+
+\begin{specs}{Illustrations | Format}
+    \spec{}
+\end{specs}
+
+\begin{specs}{Illustrations | Content}
+    \spec{}
+\end{specs}
+
+
+
+
+
+
+
+\head{Davidson Lova RAZAFINDRAKOTO}{2026-12-11}
+
+\begin{notation}
+    \par Loss function.
+    $\mL_{\lambda}\paren{\bullet; \bullet} : \mathcal{Z} \times \mathbb{R}\to \mathbb{R}$.
+\end{notation}
+
+
+\begin{assumption}
+    \par For every permutation $\sigma$ of $\{1, \ldots, n+1\}$,
+    \begin{align*}
+        \paren{
+            Z_{1}, \ldots, Z_{n+1}
+        } \overset{d}{=} \paren{
+            Z_{\sigma(1)}, \ldots, Z_{\sigma(n+1)}
+        }.
+    \end{align*}
+\end{assumption}
+
+
+\begin{assumption}
+    \par For every $z \in \mathcal{Z}$,
+    \begin{align}
+        \label{asm:cad}
+        \tag{$\mL_{\lambda}$-cad}
+        \mbox{the loss function $\mL_{\lambda}\paren{z; \bullet}$ right-continuous.}
+    \end{align}
+\end{assumption}
+
+
+\begin{assumption}
+    \par For every $z \in \mathcal{Z}$,
+    \begin{align}
+        \label{asm:non-increasing}
+        \tag{$\mL_{\lambda}$-NonInc}
+        \mbox{the loss function $\mL_{\lambda}\paren{z; \bullet}$ non-increasing.}
+    \end{align}
+\end{assumption}
+
+\begin{notation}
+    \par For any control-level $\gamma\in \mathbb{R}$,
+    \begin{align*}
+        \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}
+        := \inf\left\{
+        q \in \mathbb{R} :
+        \frac{
+            \mL_{\lambda}\paren{Z_{n+1}; q}
+            +\sum_{i=1}^{n}
+            \mL_{\lambda}\paren{Z_i; q}
+        }{n+1} \leq \gamma
+        \right\}.
+    \end{align*}
+\end{notation}
+
+
+\begin{theorem}
+    \par Assume \eqref{asm:cad} and \eqref{asm:non-increasing} hold true.
+    Then, for any control-level $\gamma\in \mathbb{R}$,
+    \begin{align*}
+        \mean{\mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}} \leq \gamma.
+    \end{align*}
+\end{theorem}
+\begin{proof}\sorry
+\end{proof}
+
+
+\begin{assumption}
+    \par For every $x \in \mathcal{X}$ and $q \in \mathbb{R}$,
+    \begin{align}
+        \label{asm:bound}
+        \tag{$\mL_{\lambda}$-UBd}
+        \mB_{\lambda}\paren{x; q}
+        \geq \sup_{y \in \mathcal{Y}} \mL_{\lambda}\paren{\paren{x, y}; q}.
+    \end{align}
+\end{assumption}
+
+\begin{notation}
+    \par For any control-level $\gamma\in \mathbb{R}$,
+    \begin{align*}
+        \widehat{\mq}_{\lambda; \gamma}^{\up}
+        := \inf\left\{
+        q \in \mathbb{R} :
+        \frac{
+            \mB_{\lambda}\paren{X_{n+1}; q}
+            +\sum_{i=1}^{n}
+            \mL_{\lambda}\paren{Z_i; q}
+        }{n+1} \leq \gamma
+        \right\}.
+    \end{align*}
+\end{notation}
+
+\begin{lemma}
+    \par Assume \eqref{asm:cad}, \eqref{asm:non-increasing} and \eqref{asm:bound} hold true.
+    Then, for any control-level $\gamma\in \mathbb{R}$,
+    \begin{align*}
+        \widehat{\mq}_{\lambda; \gamma}^{\up} \geq \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}.
+    \end{align*}
+\end{lemma}
+\begin{proof}
+    \sorry
+\end{proof}
+
+\begin{corollary}
+    \par Assume \eqref{asm:cad}, \eqref{asm:non-increasing} and \eqref{asm:bound} hold true.
+    Then, for any control-level $\gamma\in \mathbb{R}$,
+    \begin{align*}
+        \mean{\mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}} \leq \gamma.
+    \end{align*}
+\end{corollary}
+\begin{proof}
+    \sorry
+\end{proof}
+
+
+\begin{idea}
+    The rank.
+    | Let $\alpha \in \paren{0, 1}$ denote a confidence control-level.
+    In practice, the upper-bound $\mB_{\lambda}\paren{\bullet; \bullet} = \mB_{\lambda}$ is a uniform constant (or at least, uniform w.r.t. to the input).
+    However, this leads to a
+    The idea is to formulate a prediction-set $\widehat{C}_{\lambda; \alpha} \paren{X_{n+1}}$ containing the true label-set $Y_{n+1}$ with probability greater than $1 - \alpha$.
+    Then, from this set we can derive an empirical upper-bound $\widehat{\mB}_{\lambda; \alpha}\paren{X_{n+1}; \bullet}$ on the loss function $\mL_{\lambda}\paren{Z_{n+1}; \bullet}$,
+    that is hopefully tighter than the previous one.
+\end{idea}
+%
+%
+%
+\begin{notation}
+    That is, for every $q \in \mathbb{R}$,
+    \begin{align*}
+        \widehat{\mB}_{\lambda; \alpha}\paren{X_{n+1}; q}
+        := \sup_{y \in \widehat{C}_{\lambda; \alpha}\paren{X_{n+1}}}
+        \mL_{\lambda}\paren{\paren{X_{n+1}, y}; q},
+    \end{align*}
+    where,
+    \begin{align*}
+        \prob{
+            Y_{n+1} \in \widehat{C}_{\lambda; \alpha}\paren{X_{n+1}}
+        } \geq 1 - \alpha.
+    \end{align*}
+\end{notation}
+
+\begin{notation}
+    \par For any control-level $\gamma \in \mathbb{R}$,
+    \begin{align*}
+        \widehat{\mq}_{\lambda; \gamma}^{\up}
+        := \inf\bracc{
+            q \in \mathbb{R} :
+            \frac{
+                \widehat{\mB}_{\lambda; \alpha}\paren{X_{n+1}; q}
+                + \sum_{i=1}^{n}
+                \mL_{\lambda}\paren{Z_{i}; q}
+            }{n+1} \leq \gamma
+        }.
+    \end{align*}
+\end{notation}
+
+\begin{lemma}
+    \begin{align*}
+        \prob{
+            \widehat{\mq}_{\lambda; \gamma}^{\up} \geq \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}
+        } \geq 1 - \alpha
+    \end{align*}
+\end{lemma}
+
+Let us call $A$ denote the event given by
+$A := \bracc{\widehat{\mq}_{\lambda; \gamma}^{\up} \geq \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}$.
+As a result, $\prob{A^{c}} \leq \alpha$.
+
+Let us see what happens in terms of risk.
+\begin{align*}
+     &
+    \mean{
+        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+    }
+    \\
+     &
+    =
+    \cmean*{
+        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+        |A}\prob{A}
+    + \cmean*{
+        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+        | A^{c}}\prob{A^{c}}
+    \\
+     &
+    \leq
+    \cmean*{
+        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
+        | A}
+    + \cmean*{
+        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+        | A^{c}} \alpha
+    \\
+     &
+    \leq
+    \cmean*{
+        \frac{
+            \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
+            + \sum_{i=1}^{n}
+            \mL_{\lambda}\paren{Z_{i}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
+        }{n+1}
+        | A}
+    + \cmean*{
+        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+        | A^{c}} \alpha
+    \\
+     &
+    \leq
+    \gamma
+    + \cmean*{
+        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+        | A^{c}} \alpha,
+\end{align*}
+where
+\step{the equality follows from the law of expectation, and}
+\step{the first inequality follows the definition of the event $A$, and}
+\stepp{the monotony of the loss-function w.r.t. its second argument, and}
+\stepp{the fact that a probability is less than $1$, and}
+\stepp{\eqref{asm:bound}; and}
+\step{the second inequality follows from exchangeability and}
+\stepp{the invariance of $\widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}$
+    w.r.t. any permutation of the data-points $Z_{1}, \ldots, Z_{n+1}$, and}
+\step{the third inequality follows from the definition of $\widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}$.}
+
+We can get a refined bound if the non-conformity scores involved in the computing
+the prediction-set $\widehat{C}_{\lambda; \alpha}\paren{X_{n+1}}$ are almost-surely distinct,
+then, the above bound can be refined as
+\begin{align*}
+    \mean{
+        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+    }
+    \leq
+    \gamma \paren{
+        1 - \alpha + \frac{1}{n+1}
+    }
+    + \cmean*{
+        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}| A^{c}
+    } \alpha.
+\end{align*}
+
+
+
+\head{Davidson Lova RAZAFINDRAKOTO}{2026-12-14}
+
+Let us see if we
+
+\end{document}
