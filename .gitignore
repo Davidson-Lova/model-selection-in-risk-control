@@ -10,11 +10,11 @@
 experiments/results/
 experiments/.ipynb_checkpoints/
 
-green-board/
+green-board
 
 *.aux
 *.fdb_latexmk
 *.fls
 *.log
-*.pdf
+*.out
 *.synctex.gz

@@ -11,12 +11,15 @@
 
 
 \begin{specs}{Formalism | Format}
-    \spec{Create a command that puts a bar before each sentence%
+    \specOk{Create a command that puts a bar before each sentence%
         in the ideas so there is a better visual separation between the steps in the logic}
+    \specOk{hyperlinks}
+    \specOk{remarks in purple and Italisized}
 \end{specs}
 
 \begin{specs}{Formalism | Content}
     \spec{Fill in the sorry-s with proofs}
+    \specOk{Explain the (potential) advantage with using a prediction-set for the output in the process of computing an upper-bound on the loss}
 \end{specs}
 
 
@@ -25,7 +28,8 @@
 \end{specs}
 
 \begin{specs}{Illustrations | Content}
-    \spec{}
+    \spec{It is hard to understand the code}
+    \spec{Create a file that explain on a higher-level what the code does}
 \end{specs}
 
 
@@ -126,6 +130,7 @@
 \end{notation}
 
 \begin{lemma}
+    \label{lm:hiOrd}
     \par Assume \eqref{asm:cad}, \eqref{asm:non-increasing} and \eqref{asm:bound} hold true.
     Then, for any control-level $\gamma\in \mathbb{R}$,
     \begin{align*}
@@ -137,6 +142,7 @@
 \end{proof}
 
 \begin{corollary}
+    \label{cor:hiOrdCRC}
     \par Assume \eqref{asm:cad}, \eqref{asm:non-increasing} and \eqref{asm:bound} hold true.
     Then, for any control-level $\gamma\in \mathbb{R}$,
     \begin{align*}
@@ -149,13 +155,25 @@
 
 
 \begin{idea}
-    The rank.
-    | Let $\alpha \in \paren{0, 1}$ denote a confidence control-level.
-    In practice, the upper-bound $\mB_{\lambda}\paren{\bullet; \bullet} = \mB_{\lambda}$ is a uniform constant (or at least, uniform w.r.t. to the input).
-    However, this leads to a
-    The idea is to formulate a prediction-set $\widehat{C}_{\lambda; \alpha} \paren{X_{n+1}}$ containing the true label-set $Y_{n+1}$ with probability greater than $1 - \alpha$.
-    Then, from this set we can derive an empirical upper-bound $\widehat{\mB}_{\lambda; \alpha}\paren{X_{n+1}; \bullet}$ on the loss function $\mL_{\lambda}\paren{Z_{n+1}; \bullet}$,
-    that is hopefully tighter than the previous one.
+    \step{In some applications, the second argument of the loss-function $\mL_{\lambda}\paren{\bullet, \bullet}$,
+        that is, the order, controls the size of a prediction-set.}
+    \stepp{A big prediction-set results from a high order, whereas a small prediction-set results from a low order.}
+    \stepp{In that sense, the loss is controled in Corrollary \ref{cor:hiOrdCRC} by computing a initial prediction-set
+        \hint{resulting from the computable higher-order} larger than the un-computable prediction-set
+        \hint{resulting from the un-computable order}.}
+    \stepp{This higher-order is larger due to the involvement of the upper-bound in \eqref{asm:bound} in its definition.}
+    \stepp{Provided a tighter upper-bound, the resulting order would be lower than the initial higher-order,
+        thus a resulting in a thinner more informative prediction-set.}
+
+    \step{Let $\alpha \in \paren{0, 1}$ denote a confidence control-level.}
+    \step{In the direction of trying to provide a tighter upper-bound,
+        one can reduce the space of output considered when taking the supremum in \eqref{asm:bound}.}
+    \step{For instance, by providing a prediction-set $\widehat{C}_{\alpha}\paren{X_{n+1}}$ containing $Y_{n+1}$
+        with a probability greater than $1 - \alpha$.}
+    \step{Then, one then needs to account, when assessing the control on the risk,
+        the difference introduced by considering an upper-bound in high-probability
+        \hint{as opposed to an almost-sure one}.}
+    \step{In practise, this prediction-set can also take advantage of model selection used in conformal-prediction.}
 \end{idea}
 %
 %
@@ -164,13 +182,13 @@
     That is, for every $q \in \mathbb{R}$,
     \begin{align*}
         \widehat{\mB}_{\lambda; \alpha}\paren{X_{n+1}; q}
-        := \sup_{y \in \widehat{C}_{\lambda; \alpha}\paren{X_{n+1}}}
+        := \sup_{y \in \widehat{C}_{\alpha}\paren{X_{n+1}}}
         \mL_{\lambda}\paren{\paren{X_{n+1}, y}; q},
     \end{align*}
     where,
     \begin{align*}
         \prob{
-            Y_{n+1} \in \widehat{C}_{\lambda; \alpha}\paren{X_{n+1}}
+            Y_{n+1} \in \widehat{C}_{\alpha}\paren{X_{n+1}}
         } \geq 1 - \alpha.
     \end{align*}
 \end{notation}
@@ -197,82 +215,96 @@
         } \geq 1 - \alpha
     \end{align*}
 \end{lemma}
+\begin{proof}
+    \sorry
+\end{proof}
 
-Let us call $A$ denote the event given by
-$A := \bracc{\widehat{\mq}_{\lambda; \gamma}^{\up} \geq \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}$.
-As a result, $\prob{A^{c}} \leq \alpha$.
 
-Let us see what happens in terms of risk.
-\begin{align*}
-     &
-    \mean{
-        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
-    }
-    \\
-     &
-    =
-    \cmean*{
-        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
-        |A}\prob{A}
-    + \cmean*{
-        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
-        | A^{c}}\prob{A^{c}}
-    \\
-     &
-    \leq
-    \cmean*{
-        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
-        | A}
-    + \cmean*{
-        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
-        | A^{c}} \alpha
-    \\
-     &
-    \leq
-    \cmean*{
-        \frac{
+
+
+\begin{lemma}
+    \sorry
+
+\end{lemma}
+\begin{proof}
+
+    Let us call $A$ denote the event given by
+    $A := \bracc{\widehat{\mq}_{\lambda; \gamma}^{\up} \geq \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}$.
+    As a result, $\prob{A^{c}} \leq \alpha$.
+
+    Let us see what happens in terms of risk.
+    \begin{align*}
+         &
+        \mean{
+            \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+        }
+        \\
+         &
+        =
+        \cmean*{
+            \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+            |A}\prob{A}
+        + \cmean*{
+            \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+            | A^{c}}\prob{A^{c}}
+        \\
+         &
+        \leq
+        \cmean*{
             \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
-            + \sum_{i=1}^{n}
-            \mL_{\lambda}\paren{Z_{i}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
-        }{n+1}
-        | A}
-    + \cmean*{
-        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
-        | A^{c}} \alpha
-    \\
-     &
-    \leq
-    \gamma
-    + \cmean*{
-        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
-        | A^{c}} \alpha,
-\end{align*}
-where
-\step{the equality follows from the law of expectation, and}
-\step{the first inequality follows the definition of the event $A$, and}
-\stepp{the monotony of the loss-function w.r.t. its second argument, and}
-\stepp{the fact that a probability is less than $1$, and}
-\stepp{\eqref{asm:bound}; and}
-\step{the second inequality follows from exchangeability and}
-\stepp{the invariance of $\widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}$
-    w.r.t. any permutation of the data-points $Z_{1}, \ldots, Z_{n+1}$, and}
-\step{the third inequality follows from the definition of $\widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}$.}
+            | A}
+        + \cmean*{
+            \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+            | A^{c}} \alpha
+        \\
+         &
+        \leq
+        \cmean*{
+            \frac{
+                \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
+                + \sum_{i=1}^{n}
+                \mL_{\lambda}\paren{Z_{i}; \widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}}
+            }{n+1}
+            | A}
+        + \cmean*{
+            \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+            | A^{c}} \alpha
+        \\
+         &
+        \leq
+        \gamma
+        + \cmean*{
+            \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+            | A^{c}} \alpha,
+    \end{align*}
+    where
+    \step{the equality follows from the law of expectation, and}
+    \step{the first inequality follows the definition of the event $A$, and}
+    \stepp{the monotony of the loss-function w.r.t. its second argument, and}
+    \stepp{the fact that a probability is less than $1$, and}
+    \stepp{\eqref{asm:bound}; and}
+    \step{the second inequality follows from exchangeability and}
+    \stepp{the invariance of $\widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}$
+        w.r.t. any permutation of the data-points $Z_{1}, \ldots, Z_{n+1}$, and}
+    \step{the third inequality follows from the definition of $\widehat{\mq}_{\lambda; \gamma}^{\paren{n+1}}$.}
 
-We can get a refined bound if the non-conformity scores involved in the computing
-the prediction-set $\widehat{C}_{\lambda; \alpha}\paren{X_{n+1}}$ are almost-surely distinct,
-then, the above bound can be refined as
-\begin{align*}
-    \mean{
-        \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
-    }
-    \leq
-    \gamma \paren{
-        1 - \alpha + \frac{1}{n+1}
-    }
-    + \cmean*{
-        \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}| A^{c}
-    } \alpha.
-\end{align*}
+    We can get a refined bound if the non-conformity scores involved in the computing
+    the prediction-set $\widehat{C}_{\alpha}\paren{X_{n+1}}$ are almost-surely distinct,
+    then, the above bound can be refined as
+    \begin{align*}
+        \mean{
+            \mL_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}
+        }
+        \leq
+        \gamma \paren{
+            1 - \alpha + \frac{1}{n+1}
+        }
+        + \cmean*{
+            \mB_{\lambda}\paren{Z_{n+1}; \widehat{\mq}_{\lambda; \gamma}^{\up}}| A^{c}
+        } \alpha.
+    \end{align*}
+
+\end{proof}
 
 
 
